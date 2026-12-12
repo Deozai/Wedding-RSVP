@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Our Wedding RSVP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Great+Vibes&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- GUEST GATE -->
+  <div id="gate" class="gate">
+    <div class="gate-box">
+      <p class="eyebrow">You're invited</p>
+      <h1 class="script" id="gateNames"></h1>
+      <p class="gate-text">Please enter your full name to view the invitation.</p>
+      <form id="gateForm" novalidate>
+        <input type="text" id="gateName" placeholder="Your full name" autocomplete="name" required />
+        <button class="btn" type="submit">Enter</button>
+        <p class="status err" id="gateMsg" role="alert"></p>
+      </form>
+      <noscript><p class="status err">Please turn on JavaScript to view this invitation.</p></noscript>
+    </div>
+  </div>
+
+  <!-- SITE (hidden until a guest on the list signs in) -->
+  <div id="site" hidden>
+
+  <!-- HERO -->
+  <header class="hero">
+    <img id="couplePhoto" class="couple-photo" alt="The happy couple" />
+    <p class="eyebrow">We're getting married</p>
+    <h1 id="coupleNames" class="script">Chelsea Ann &amp; Gabriel</h1>
+    <p class="date" id="weddingDateText"></p>
+    <p class="venue" id="venueText"></p>
+    <div class="countdown" id="countdown" aria-live="polite"></div>
+    <a href="#rsvp" class="btn">RSVP Now</a>
+  </header>
+
+  <!-- DETAILS -->
+  <section class="details">
+    <div class="card">
+      <h3>Ceremony</h3>
+      <p id="ceremonyTime"></p>
+    </div>
+    <div class="card">
+      <h3>Reception</h3>
+      <p id="receptionTime"></p>
+    </div>
+    <div class="card">
+      <h3>Dress Code</h3>
+      <p id="dressCode"></p>
+    </div>
+  </section>
+
+  <!-- VENUE & PLACES -->
+  <section class="places">
+    <h2 class="script">The Venue</h2>
+    <p class="places-sub" id="venueName"></p>
+
+    <figure class="venue-hero">
+      <img id="venuePhoto" alt="The wedding venue" loading="lazy" />
+    </figure>
+
+    <div class="place-grid">
+      <figure>
+        <img id="ceremonyPhoto" alt="Ceremony place" loading="lazy" />
+        <figcaption><strong>Ceremony</strong><span id="ceremonyCaption"></span></figcaption>
+      </figure>
+      <figure>
+        <img id="receptionPhoto" alt="Reception place" loading="lazy" />
+        <figcaption><strong>Reception</strong><span id="receptionCaption"></span></figcaption>
+      </figure>
+    </div>
+
+    <a id="mapLink" class="btn ghost" target="_blank" rel="noopener">View on Google Maps</a>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="gallery-section">
+    <h2 class="script">Our Moments</h2>
+    <div class="gallery" id="gallery"></div>
+  </section>
+
+  <!-- RSVP FORM -->
+  <section id="rsvp" class="rsvp">
+    <h2 class="script">Will you join us?</h2>
+    <p class="deadline" id="deadlineText"></p>
+    <p class="welcome" id="welcome" hidden></p>
+
+    <form id="rsvpForm" novalidate>
+      <div class="field">
+        <label for="name">Full name *</label>
+        <input type="text" id="name" name="name" required autocomplete="name" />
+        <small class="error" data-for="name"></small>
+      </div>
+
+      <div class="field">
+        <label for="email">Email *</label>
+        <input type="email" id="email" name="email" required autocomplete="email" />
+        <small class="error" data-for="email"></small>
+      </div>
+
+      <fieldset class="field">
+        <legend>Will you attend? *</legend>
+        <div class="radios">
+          <label class="radio"><input type="radio" name="attending" value="Joyfully accepts" required /><span>Joyfully accepts</span></label>
+          <label class="radio"><input type="radio" name="attending" value="Regretfully declines" /><span>Regretfully declines</span></label>
+        </div>
+        <small class="error" data-for="attending"></small>
+      </fieldset>
+
+      <div id="attendingOnly">
+        <div class="field">
+          <label for="companion">Companion's name (optional)</label>
+          <p class="hint">Every guest may bring one companion. Leave blank if you're coming alone.</p>
+          <input type="text" id="companion" name="companion" autocomplete="off" placeholder="Companion's full name" />
+        </div>
+
+      </div>
+
+      <div class="field">
+        <label for="message">Message for the couple (optional)</label>
+        <textarea id="message" name="message" rows="4"></textarea>
+      </div>
+
+      <button type="submit" class="btn" id="submitBtn">Send RSVP</button>
+      <p class="status" id="status" role="status"></p>
+    </form>
+
+    <!-- Shown after submit -->
+    <div id="thanks" class="thanks" hidden>
+      <h3 class="script">Thank you!</h3>
+      <p id="thanksMsg">Your response has been recorded.</p>
+    </div>
+  </section>
+
+  <!-- QR CODE -->
+  <section class="qr">
+    <h2 class="script">Scan to RSVP</h2>
+    <p>Point your phone camera at the code to open the RSVP.</p>
+    <div id="qrcode" class="qr-box"></div>
+    <p class="qr-link"><a id="qrLink" href="#" target="_blank" rel="noopener"></a></p>
+    <button class="btn ghost" id="downloadQr" type="button">Download QR code</button>
+  </section>
+
+  <footer>
+    <p id="footerText"></p>
+  </footer>
+
+  </div><!-- /#site -->
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
